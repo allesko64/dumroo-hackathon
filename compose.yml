@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: helix
+      POSTGRES_DB: helix
+      POSTGRES_PASSWORD_FILE: /keys/db
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        for key in db patient; do
+          if [ ! -s /keys/$$key ]; then
+            head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /keys/$$key
+          fi
+        done
+        exec docker-entrypoint.sh postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - keys:/keys
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "helix"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+  pipeline:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - "${DATA_DIR:-./data}:/data:ro"
+      - keys:/keys:ro
+volumes:
+  keys:
+  pgdata:

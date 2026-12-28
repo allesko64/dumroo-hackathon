@@ -1,0 +1,19 @@
+{
+  "name": "@helix/cli",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@helix/database": "workspace:*",
+    "@helix/pipeline": "workspace:*",
+    "@helix/privacy": "workspace:*",
+    "@helix/query-engine": "workspace:*",
+    "@helix/shared": "workspace:*",
+    "@types/pg": "^8.23.1",
+    "@types/pg-copy-streams": "^1.2.5",
+    "@types/unzipper": "^0.10.11",
+    "csv-parse": "^6.1.0",
+    "drizzle-orm": "^0.45.0",
+    "pg-copy-streams": "^7.0.0",
+    "unzipper": "^0.12.3"
+  }
+}

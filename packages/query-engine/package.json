@@ -1,0 +1,12 @@
+{
+  "name": "@helix/query-engine",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@helix/shared": "workspace:*",
+    "@helix/database": "workspace:*",
+    "@helix/privacy": "workspace:*",
+    "drizzle-orm": "^0.45.0"
+  }
+}

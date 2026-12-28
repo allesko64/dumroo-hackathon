@@ -1,0 +1,10 @@
+.local
+*.csv
+*.zip
+.pnpm-store
+data
+.env*
+**/.env*
+**/.next
+**/node_modules
+.turbo

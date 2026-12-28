@@ -1,0 +1,35 @@
+{
+  "name": "helix-research",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "start": "pnpm --filter web start",
+    "pipeline": "tsx apps/cli/src/main.ts",
+    "demo": "tsx apps/cli/src/demo.ts",
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "verify": "node --import tsx scripts/verify.mjs",
+    "db:local": "node scripts/local-db.mjs"
+  },
+  "devDependencies": {
+    "@helix/database": "workspace:*",
+    "@helix/pipeline": "workspace:*",
+    "@helix/privacy": "workspace:*",
+    "@helix/query-engine": "workspace:*",
+    "@helix/shared": "workspace:*",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "embedded-postgres": "latest",
+    "prettier": "3.6.2",
+    "tsx": "^4.21.0",
+    "turbo": "^2.7.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.15"
+  }
+}

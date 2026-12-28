@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.turbo/
+*.tsbuildinfo
+.env*
+!.env.example
+data/
+.local/
+*.csv
+*.zip
+*.log
+coverage/
+dist/
+.pnpm-store/
