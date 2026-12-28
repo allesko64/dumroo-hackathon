@@ -14,7 +14,24 @@ test('page layouts and navigation', async ({ page }, info) => {
     })
     if (path === 'workspace')
       await expect(page.getByText('All conditions').filter({ visible: true })).toBeVisible()
-    if (!path) await expect(page.locator('.art img')).toHaveJSProperty('complete', true)
+    if (!path) {
+      await expect(page.locator('.art img')).toHaveJSProperty('complete', true)
+      const sample = await page.getByText('Generated demo dataset', { exact: true }).isVisible()
+      const notice = page.getByRole('complementary', { name: 'About the demo dataset' })
+      await expect(notice).toHaveCount(sample ? 1 : 0)
+      if (sample) {
+        await expect(notice).toContainText('original Coherent dataset')
+        await expect(notice).toContainText('run Helix locally')
+      }
+    }
+    if (path === 'docs' || (!path && (await page.locator('.demo-notice').count()))) {
+      const link = page.getByRole('link', { name: 'Local setup on GitHub' })
+      await expect(link).toHaveAttribute(
+        'href',
+        'https://github.com/allesko64/dumroo-hackathon#run-on-your-computer',
+      )
+      await expect(link).toHaveAttribute('target', '_blank')
+    }
     await page.screenshot({
       path: info.outputPath((path || 'home') + '.png'),
       fullPage: true,

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { LocalSetupLink } from '../../components/local-setup'
 import { ArrowRight } from 'lucide-react'
 export const metadata = { title: 'Documentation' }
 export default function Docs() {
@@ -87,12 +88,14 @@ export default function Docs() {
       <section id="local">
         <h2>Run locally</h2>
         <p>
-          Use Node.js 22 and pnpm. Install dependencies, start the local database in one terminal, then
-          import the four CSVs and start the web app in another.
+          To test the original Coherent dataset, download the ZIP from the hackathon brief and run Helix
+          on your computer. The hosted demo uses separately generated records, so its counts differ. Use
+          Node.js 22 and pnpm. Start the local database in one terminal, then import the four CSVs and
+          start the web app in another.
         </p>
         <pre>corepack pnpm install{'\n'}corepack pnpm db:local</pre>
         <pre>corepack pnpm pipeline --input ./data{'\n'}corepack pnpm --filter web dev</pre>
-        <p>See the project README for Docker and hosted database configuration.</p>
+        <LocalSetupLink />
       </section>
       <p>
         Source ·{' '}

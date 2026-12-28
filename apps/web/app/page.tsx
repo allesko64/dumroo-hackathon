@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronRight, Info } from 'lucide-react'
 import { latest } from '@helix/database'
 import type { Summary } from '@helix/shared'
 import { DatasetStats, TemplateLinks } from '../components/overview'
 import { Brand } from '../components/header'
+import { LocalSetupLink } from '../components/local-setup'
 import helix from '../public/helix.png'
 
 export const dynamic = 'force-dynamic'
@@ -13,6 +14,18 @@ export default async function Home() {
   const summary = run?.summary as Summary | undefined
   return (
     <main className="home">
+      {summary?.sample && (
+        <aside className="demo-notice" aria-label="About the demo dataset">
+          <div className="wrap">
+            <Info size={16} aria-hidden />
+            <p>
+              <strong>This demo uses generated data.</strong> To test the original Coherent dataset from
+              the hackathon, run Helix locally.
+            </p>
+            <LocalSetupLink />
+          </div>
+        </aside>
+      )}
       <div className="wrap">
         <section className="hero">
           <div className="art" aria-hidden>
